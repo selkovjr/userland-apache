@@ -1,0 +1,19 @@
+[Unit]
+Description=Userland Apache HTTP Server
+
+[Service]
+Type=forking
+Environment=APACHE_RUN_USER=gene.selkov@securetempus.net
+Environment=APACHE_RUN_GROUP=bioinf
+Environment=APACHE_PID_FILE=%h/var/run/apache2/apache2.pid
+Environment=APACHE_RUN_DIR=%h/var/run/apache2
+Environment=APACHE_LOCK_DIR=%h/var/lock/apache2
+Environment=APACHE_LOG_DIR=%h/var/log/apache2
+Environment=PATH=%h/bin:/opt/rakudo/bin:/opt/rakudo/share/perl6/site/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/opt/apache2/bin/apachectl -f %h/etc/apache2/apache2.conf -k start
+ExecStop=%h/opt/apache2/bin/apachectl -f %h/etc/apache2/apache2.conf -k stop
+ExecReload=%h/opt/apache2/bin/apachectl -f %h/etc/apache2/apache2.conf -k graceful
+PIDFile=%h/var/run/apache2/apache2.pid
+
+[Install]
+WantedBy=default.target

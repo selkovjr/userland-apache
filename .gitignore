@@ -1,0 +1,22 @@
+# Temporary files
+*.tmp
+*.log
+*~
+
+# Editor backups
+*.backup
+*.bak
+.*.swp
+.*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Private keys and certificates (if any accidentally placed here)
+*.key
+*.crt
+*.pem
+
+# Test output
+test-output/
